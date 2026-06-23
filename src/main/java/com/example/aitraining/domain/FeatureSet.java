@@ -39,15 +39,13 @@ public class FeatureSet {
     @Column(nullable = false)
     private String targetColumn;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String featureColumnsJson; // JSON array of feature column names, in matrix-column order
 
-    @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String fittedPipelineJson; // JSON array of fitted TransformStep (includes learned mean/std/min/max)
 
-    @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String transformedDataJson; // JSON array of transformed rows incl. passthrough target column
 
     @Column(nullable = false, updatable = false)

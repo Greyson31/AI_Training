@@ -25,6 +25,9 @@ spring:
       enabled: true
       path: /h2-console
 
+  flyway:
+    enabled: false # default profile uses ddl-auto:update on H2 for fast local iteration
+
 management:
   endpoints:
     web:
@@ -67,8 +70,13 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: validate # never let Hibernate auto-migrate prod schemas; use Flyway/Liquibase instead
+      ddl-auto: validate # never let Hibernate auto-migrate prod schemas; Flyway owns the schema instead
     show-sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
 
   h2:
     console:

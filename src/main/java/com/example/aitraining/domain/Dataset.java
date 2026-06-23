@@ -33,8 +33,7 @@ public class Dataset {
 
     private String description;
 
-    @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String rawDataJson; // JSON array of row objects, e.g. [{"sqft":1200,"price":300000}, ...]
 
     @Column(nullable = false)

@@ -37,14 +37,13 @@ public class ModelVersion {
     @Column(nullable = false)
     private Algorithm algorithm;
 
-    @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String artifactJson; // {"coefficients":[...],"intercept":0.12,"featureColumns":[...]}
 
-    @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String fittedPipelineJson; // copied from the FeatureSet used, bundled with the model
 
+    @Column(columnDefinition = "TEXT")
     private String finalMetricsJson;
 
     @Enumerated(EnumType.STRING)

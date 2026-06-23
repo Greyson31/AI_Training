@@ -38,9 +38,10 @@ public class BatchJob {
     @Column(nullable = false)
     private Integer processedRecords;
 
-    @Lob
+    @Column(columnDefinition = "TEXT")
     private String resultDataJson; // JSON array of {input, prediction} - populated when COMPLETED
 
+    @Column(columnDefinition = "TEXT")
     private String errorMessage;
 
     @Column(nullable = false, updatable = false)

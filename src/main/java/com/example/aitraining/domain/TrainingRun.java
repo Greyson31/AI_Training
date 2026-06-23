@@ -34,15 +34,17 @@ public class TrainingRun {
     @Column(nullable = false)
     private Algorithm algorithm;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String hyperparametersJson; // e.g. {"learningRate":0.05,"epochs":100,"l2":0.001}
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private TrainingStatus status;
 
+    @Column(columnDefinition = "TEXT")
     private String finalMetricsJson; // e.g. {"mse":0.041,"r2":0.87} - null until COMPLETED
 
+    @Column(columnDefinition = "TEXT")
     private String errorMessage; // populated only if status == FAILED
 
     private Long modelVersionId; // populated only if status == COMPLETED
